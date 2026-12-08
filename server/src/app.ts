@@ -11,7 +11,8 @@ import paymentRoutes from './routes/paymentRoutes.js'
 const app = express()
 const port = Number(process.env.PORT) || 5000
 
-app.use(cors())
+const allowedOrigins = (process.env.CORS_ORIGIN ?? '').split(',').map((origin) => origin.trim()).filter(Boolean)
+app.use(cors(allowedOrigins.length > 0 ? { origin: allowedOrigins } : undefined))
 app.use(express.json())
 app.use('/api/customers', customerRoutes)
 app.use('/api/loans', loanRoutes)
