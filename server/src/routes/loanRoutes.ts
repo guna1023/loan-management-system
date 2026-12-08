@@ -2,7 +2,7 @@ import { Router } from 'express'
 import { Timestamp } from 'firebase-admin/firestore'
 import { z } from 'zod'
 import { getFirestoreDb } from '../config/firebase.js'
-import { requireAuth, type AuthenticatedRequest } from '../middleware/requireAuth.js'
+import { requireAdmin, requireAuth, type AuthenticatedRequest } from '../middleware/requireAuth.js'
 import { calculateLoan, type InterestType } from '../services/loanCalculation.js'
 import { buildInstallments } from '../services/installmentSchedule.js'
 import { getInstallmentStatus } from '../services/installmentSchedule.js'
@@ -174,14 +174,14 @@ router.post('/', async (request: AuthenticatedRequest, response) => {
   }
 })
 
-router.patch('/:id/status', async (request, response) => {
+router.patch('/:id/status', requireAdmin, async (request, response) => {
   const parsed = z.object({ status: z.enum(loanStatuses) }).safeParse(request.body)
   if (!parsed.success) {
     response.status(400).json({ success: false, message: 'Invalid loan status.' })
     return
   }
   try {
-    const reference = getFirestoreDb().collection('loans').doc(request.params.id)
+    const reference = getFirestoreDb().collection('loans').doc(String(request.params.id))
     const snapshot = await reference.get()
     if (!snapshot.exists) {
       response.status(404).json({ success: false, message: 'Loan not found.' })

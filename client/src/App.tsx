@@ -7,7 +7,7 @@ function App() {
     <main className="app-shell">
       <nav className="topbar">
         <div className="brand-mark"><CircleDollarSign size={24} /> Ledgerly</div>
-        <span className="phase-label">Phase 1 · Foundation</span>
+        <span className="phase-label">Loan record keeping</span>
       </nav>
       <section className="hero-section">
         <div className="hero-copy">
@@ -17,7 +17,7 @@ function App() {
           <Link className="primary-button" to="/login">Open secure workspace <ArrowRight size={18} /></Link>
         </div>
         <div className="summary-panel" aria-label="Application preview">
-          <div className="panel-heading"><span>Portfolio overview</span><BarChart3 size={20} /></div>
+          <div className="panel-heading"><span>Sample preview</span><BarChart3 size={20} /></div>
           <div className="balance">₹2,48,500 <span>outstanding</span></div>
           <div className="progress-track"><div className="progress-value" /></div>
           <div className="panel-meta"><span><strong>18</strong> active loans</span><span><strong>92%</strong> on schedule</span></div>

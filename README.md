@@ -237,3 +237,10 @@ In a browser, open http://localhost:5000/api/health/firebase. A successful setup
 If the credentials are missing or invalid, the endpoint returns HTTP `503` with a safe message. The terminal contains the technical error needed for troubleshooting, but the API does not expose a stack trace to the browser.
 
 The connection check only reads one document from a reserved test collection. It does not create loan data.
+
+## Deployment
+
+1. Deploy `server` (Node host such as Render): build `npm install && npm run build`, start `npm start`. Set `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`, `CORS_ORIGIN` (your Vercel URL) and optionally `ALLOWED_EMAILS`.
+2. Deploy `client` on Vercel with Root Directory `client`. Set `VITE_API_URL` (backend URL) and all `VITE_FIREBASE_*` variables, then redeploy.
+3. In Firebase Authentication, add the Vercel domain under Settings, Authorized domains.
+4. To make someone an admin, set `role` to `ADMIN` in their document in the Firestore `users` collection.

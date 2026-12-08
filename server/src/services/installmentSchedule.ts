@@ -12,8 +12,9 @@ export function buildInstallments({ loanDocumentId, loanId, customerId, totalRep
   const firstDate = new Date(`${firstDueDate}T00:00:00`)
 
   for (let number = 1; number <= numberOfInstallments; number += 1) {
-    const dueDate = new Date(firstDate)
-    dueDate.setMonth(firstDate.getMonth() + number - 1)
+    const targetMonth = firstDate.getMonth() + number - 1
+    const lastDayOfMonth = new Date(firstDate.getFullYear(), targetMonth + 1, 0).getDate()
+    const dueDate = new Date(firstDate.getFullYear(), targetMonth, Math.min(firstDate.getDate(), lastDayOfMonth))
     const amountDue = number === numberOfInstallments ? roundMoney(totalRepayment - allocated) : installmentAmount
     allocated = roundMoney(allocated + amountDue)
     installments.push({
@@ -22,7 +23,7 @@ export function buildInstallments({ loanDocumentId, loanId, customerId, totalRep
       loanDisplayId: loanId,
       customerId,
       installmentNumber: number,
-      dueDate: dueDate.toISOString().slice(0, 10),
+      dueDate: `${dueDate.getFullYear()}-${String(dueDate.getMonth() + 1).padStart(2, '0')}-${String(dueDate.getDate()).padStart(2, '0')}`,
       amountDue,
       amountPaid: 0,
       remainingAmount: amountDue,
