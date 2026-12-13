@@ -18,6 +18,10 @@ app.use('/api/customers', customerRoutes)
 app.use('/api/loans', loanRoutes)
 app.use('/api/payments', paymentRoutes)
 
+app.get('/', (_request, response) => {
+  response.json({ success: true, message: 'Loan management API is running. Use the /api routes.' })
+})
+
 app.get('/api/health', (_request, response) => {
   response.json({ success: true, message: 'Server is running' })
 })
